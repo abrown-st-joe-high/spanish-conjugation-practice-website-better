@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Práctica de conjugación</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f4ee;--card:#fff;--ink:#222;--mute:#6b6b6b;--acc:#b5451b;--line:#d9d4c7;--ok:#1f7a3d;--okb:#e1f3e6;--no:#b3261e;--nob:#fbe4e2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b19;--card:#2a2825;--ink:#eee;--mute:#a9a59b;--acc:#e07a4f;--line:#46433d;--ok:#6fd08c;--okb:#1f3a29;--no:#ff8a80;--nob:#442321}}
+:root[data-theme="dark"]{--bg:#1c1b19;--card:#2a2825;--ink:#eee;--mute:#a9a59b;--acc:#e07a4f;--line:#46433d;--ok:#6fd08c;--okb:#1f3a29;--no:#ff8a80;--nob:#442321}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Georgia,'Times New Roman',serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0 .6em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.panel h3{margin:0 0 6px;font-size:1rem;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+label.o{display:block;margin:7px 0;cursor:pointer}
+label.o small{color:var(--mute)}
+button{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+button.s{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.bar{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:.95rem;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:2px 12px;font-size:.85rem}
+.q{font-size:2rem;text-align:center;margin:22px 0 4px;min-height:2.6em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35em}
+.hint{text-align:center;color:var(--mute);margin-bottom:14px}
+.blank{display:inline-block;min-width:3em;border-bottom:2px solid var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:1.15rem;padding:14px 8px;text-align:left}
+.opts button b{color:var(--mute);margin-right:8px}
+.opts button.ok{border-color:var(--ok);background:var(--okb)}
+.opts button.no{border-color:var(--no);background:var(--nob)}
+input.t{width:100%;box-sizing:border-box;font:inherit;font-size:1.4rem;padding:10px;text-align:center;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.sp{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.sp button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 12px}
+.fb{margin:14px 0;padding:12px;border-radius:8px;text-align:center;font-size:1.15rem}
+.fb.ok{background:var(--okb);color:var(--ok)}.fb.no{background:var(--nob);color:var(--no)}
+.row{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.hide{display:none}
+.stage{border-radius:14px;padding:18px 14px;margin-top:12px;color:#1a1a1a;transition:background .2s}
+.stage .hint{color:#444}
+.ul{display:inline-block;min-width:3.5em;border-bottom:3px solid #1a1a1a;text-align:center;line-height:1.1;color:#1f6b36}
+.tb{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.tr{display:inline-flex;align-items:center;gap:6px}
+.bx{display:inline-block;min-width:6em;min-height:1.5em;border:2.5px solid #1a1a1a;border-radius:8px;background:rgba(255,255,255,.65);text-align:center;padding:2px 10px;font-size:1.5rem;color:#1f6b36}
+.ar{color:#b5451b;font-weight:bold;font-size:1.6rem;line-height:1}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw label{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:.8rem;color:var(--mute)}
+.sw input{position:absolute;opacity:0}
+.sw i{display:block;width:48px;height:32px;border-radius:8px;border:2px solid var(--line);margin-bottom:2px}
+.sw input:checked+i{border:3px solid var(--acc)}
+.pv{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#f1e3d6;color:#1a1a1a}
+.pv .bx{min-width:3em;font-size:1rem}
+.pv .ar{font-size:1.1rem}
+select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px}
+.vg{margin:8px 0}.vg label{display:inline-block;margin:2px 12px 2px 0;font-size:.95rem;cursor:pointer}
+details summary{cursor:pointer}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Práctica de conjugación</h1>
+
+<div id="setup">
+<div class="panel"><h3>Verbos</h3>
+<label class="o"><input type="checkbox" class="g" value="ar" checked> Regulares -AR <small>(hablar, caminar…)</small></label>
+<label class="o"><input type="checkbox" class="g" value="er" checked> Regulares -ER <small>(comer, beber…)</small></label>
+<label class="o"><input type="checkbox" class="g" value="ir" checked> Regulares -IR <small>(vivir, escribir…)</small></label>
+<label class="o"><input type="checkbox" class="g" value="stem"> Cambio de raíz <small>(poder, querer, pedir…)</small></label>
+<label class="o"><input type="checkbox" class="g" value="yo"> Irregulares en "yo" <small>(hacer, salir, saber…)</small></label>
+<label class="o"><input type="checkbox" class="g" value="irr"> Muy irregulares <small>(ser, estar, ir, tener…)</small></label>
+<label class="o"><input type="checkbox" class="g" value="ext"> Más verbos comunes <small>(unos 60 verbos más)</small></label>
+<label class="o"><input type="checkbox" class="g" value="mine"> Mis verbos <small>(los agregados abajo)</small></label>
+</div>
+<details class="panel"><summary><b>Elegir verbos individuales</b> <small style="color:var(--mute)">(un verbo o varios)</small></summary>
+<div class="row" style="justify-content:flex-start"><button type="button" class="s" id="vall">Todos</button><button type="button" class="s" id="vnone">Ninguno</button></div>
+<div class="vg"><b>Agregar verbos propios</b>
+<textarea id="cv" placeholder="lavar&#10;jugar u>ue&#10;ofrecer yo:ofrezco" style="width:100%;box-sizing:border-box;height:70px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px"></textarea>
+<div class="row" style="justify-content:flex-start"><button type="button" id="cvadd">Agregar y guardar</button><button type="button" class="s" id="cvclr">Borrar mis verbos</button></div>
+<small id="cvmsg" style="color:var(--mute)">Un verbo por línea o separados por comas. Cambio de raíz: agregar la letra, como "jugar u>ue". Forma de yo irregular: "ofrecer yo:ofrezco". Se guardan en este navegador.</small><div id="cvlist"></div></div>
+<div id="vbs"></div></details>
+<div class="panel"><h3>Actividad</h3>
+<label class="o"><input type="radio" name="act" value="both" checked> Ambas <small>(mezcladas)</small></label>
+<label class="o"><input type="radio" name="act" value="r"> En el río <small>(pronombre + verbo ➜ conjugar)</small></label>
+<label class="o"><input type="radio" name="act" value="t"> Partido de tenis <small>(responder al otro jugador)</small></label>
+</div>
+<div class="panel"><h3>Modo</h3>
+<label class="o"><input type="radio" name="mode" value="mc" checked> Opción múltiple</label>
+<label class="o"><input type="radio" name="mode" value="fill"> Escribir la respuesta</label>
+<label class="o" id="tildeO"><input type="checkbox" id="tilde"> Aceptar respuestas sin tildes <small>(solo al escribir)</small></label>
+</div>
+<div class="panel"><h3>Oraciones</h3>
+<label class="o"><input type="checkbox" id="sent"> Oraciones cortas <small>(en vez de solo pronombre + verbo)</small></label>
+<label class="o">Traducción al inglés: <select id="tr"><option value="0">No mostrar</option><option value="after">Después de responder</option><option value="always">Siempre visible</option></select> <small>(opcional, con o sin oraciones)</small></label>
+</div>
+<div class="panel"><h3>Colores de fondo</h3>
+<div>En el río</div><div class="sw" id="swr"></div>
+<div style="margin-top:10px">Partido de tenis</div><div class="sw" id="swt"></div>
+</div>
+<div class="panel"><h3>Sujetos</h3>
+<label class="o"><input type="checkbox" id="pshuf" checked> Barajar pronombres <small>(recorrer todos antes de repetir, en orden aleatorio)</small></label>
+<label class="o"><input type="checkbox" id="vos" checked> Incluir vosotros/vosotras</label>
+</div>
+<div class="panel"><h3>Partido de tenis: pronombres</h3>
+<label class="o"><input type="checkbox" id="allpro"> Siempre mostrar el pronombre <small>(nunca solo el verbo)</small></label>
+<label class="o"><input type="checkbox" id="either"> Aceptar cualquier respuesta válida cuando solo se muestra el verbo <small>(p. ej., "estudian" ➜ estudiamos o estudian)</small></label>
+</div>
+<div class="panel"><h3>Maestro</h3>
+<label class="o"><input type="checkbox" id="teach"> Modo de maestro <small>(barra espaciadora: mostrar respuesta ➜ siguiente pregunta)</small></label>
+</div>
+<div class="panel"><h3>Flechas del partido de tenis</h3><div id="arrs"></div></div>
+<div class="row"><button id="start">Empezar</button></div>
+</div>
+
+<div id="game" class="hide">
+<div class="bar"><span class="tag" id="tag"></span><span id="stats"></span><button class="s" id="trbtn" type="button"></button><button class="s" id="quit">Salir</button></div>
+<div id="stage" class="stage"><div class="q" id="q"></div>
+<div class="hint" id="hint"></div>
+<div class="hint" id="tren" style="font-style:italic"></div>
+<div id="ans"></div>
+<div id="fb"></div>
+<div class="row"><button id="nx" class="hide">Siguiente ➜</button></div></div>
+</div>
+</div>
+<script>
+const W=s=>s.split(' ');
+const REG={ar:W('hablar caminar bailar cantar estudiar trabajar escuchar comprar nadar necesitar mirar cocinar'),er:W('comer beber correr leer aprender vender comprender creer responder'),ir:W('vivir escribir abrir compartir decidir recibir subir')};
+const STEM={'o>ue':W('poder dormir volver encontrar almorzar'),'e>ie':W('querer pensar empezar preferir entender'),'e>i':W('pedir servir repetir')};
+const YO={hacer:'hago',poner:'pongo',salir:'salgo',traer:'traigo',conocer:'conozco',saber:'sé',ver:'veo'};
+const IRR={ser:W('soy eres es somos son'),estar:W('estoy estás está estamos están'),ir:W('voy vas va vamos van'),tener:W('tengo tienes tiene tenemos tienen'),venir:W('vengo vienes viene venimos vienen'),dar:W('doy das da damos dan'),decir:W('digo dices dice decimos dicen')};
+const END={ar:W('o as a amos an áis'),er:W('o es e emos en éis'),ir:W('o es e imos en ís')};
+const P=[['yo',0],['tú',1],['él',2],['ella',2],['nosotros',3],['ustedes',4],['ellos',4],['ellas',4],['vosotros',5],['vosotras',5]];
+const V6={ser:'sois',estar:'estáis',ir:'vais',tener:'tenéis',venir:'venís',dar:'dais',decir:'decís'};Object.keys(V6).forEach(k=>IRR[k].push(V6[k]));
+const PN=P.map(p=>p[0]),IDX=Object.fromEntries(P);
+const PART={yo:'tú','tú':'yo',nosotros:'ustedes',ustedes:'nosotros',vosotros:'nosotros',vosotras:'nosotros'};
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function conj(v,i){
+ if(v.full)return v.full[i];
+ if(i==0&&v.yo)return v.yo;if(i==5&&v.inf=='ver')return 'veis';
+ let st=v.inf.slice(0,-2);
+ if(v.ch&&i!=3&&i!=5){const p=st.lastIndexOf(v.ch[0]);st=st.slice(0,p)+v.ch[1]+st.slice(p+1)}
+ return st+END[v.inf.slice(-2)][i];
+}
+const GR={ar:REG.ar.map(inf=>({inf})),er:REG.er.map(inf=>({inf})),ir:REG.ir.map(inf=>({inf})),stem:Object.keys(STEM).flatMap(k=>STEM[k].map(inf=>({inf,ch:k.split('>')}))),yo:Object.keys(YO).map(inf=>({inf,yo:YO[inf]})),irr:Object.keys(IRR).map(inf=>({inf,full:IRR[inf]}))};
+function pool(){return [...document.querySelectorAll('.vb:checked')].map(x=>GR[x.dataset.g].find(v=>v.inf===x.value))}
+const SD={};`hablar|español en clase|speak|Spanish in class
+caminar|al parque|walk|to the park
+bailar|en la fiesta|dance|at the party
+cantar|una canción|sing|a song
+estudiar|para el examen|study|for the exam
+trabajar|en la tienda|work|at the store
+escuchar|música|listen to|music
+comprar|pan|buy|bread
+nadar|en el río|swim|in the river
+necesitar|ayuda|need|help
+mirar|la televisión|watch|TV
+cocinar|la cena|cook|dinner
+comer|pizza|eat|pizza
+beber|agua|drink|water
+correr|en el parque|run|in the park
+leer|un libro|read|a book
+aprender|español|learn|Spanish
+vender|libros|sell|books
+comprender|la lección|understand|the lesson
+creer|en la magia|believe|in magic
+responder|la pregunta|answer|the question
+vivir|en México|live|in Mexico
+escribir|una carta|write|a letter
+abrir|la puerta|open|the door
+compartir|la comida|share|the food
+decidir|qué comer|decide|what to eat
+recibir|un regalo|receive|a gift
+subir|las escaleras|climb|the stairs
+poder|ayudar hoy|can|help today
+dormir|ocho horas|sleep|eight hours
+volver|a casa|return|home
+encontrar|las llaves|find|the keys
+almorzar|en la cafetería|eat lunch|in the cafeteria
+querer|un café|want|a coffee
+pensar|en el viaje|think|about the trip
+empezar|la tarea|start|the homework
+preferir|el té|prefer|tea
+entender|la lección|understand|the lesson
+pedir|una pizza|order|a pizza
+servir|la comida|serve|the food
+repetir|la palabra|repeat|the word
+hacer|la tarea|do|the homework
+poner|la mesa|set|the table
+salir|de casa|leave|home
+traer|la mochila|bring|the backpack
+conocer|la ciudad|know|the city
+saber|la respuesta|know|the answer
+ver|una película|watch|a movie
+ser|de México|be|from Mexico
+estar|en casa|be|at home
+ir|a la escuela|go|to school
+tener|un perro|have|a dog
+venir|a la fiesta|come|to the party
+dar|un regalo|give|a gift
+decir|la verdad|tell|the truth`.split('\n').forEach(l=>{const a=l.split('|');SD[a[0]]=[a[1],a[2],a[3]]});
+const LK='conj_custom_v1';
+let MEM=(()=>{try{const r=JSON.parse(localStorage.getItem(LK));return Array.isArray(r)?r:[]}catch(e){return[]}})();
+const ld=()=>MEM,sv=a=>{MEM=a;try{localStorage.setItem(LK,JSON.stringify(a))}catch(e){}};
+function parseV(l){const t=l.trim().toLowerCase().split(/\s+/),inf=t[0];if(!/^[a-záéíóúüñ]{2,}(ar|er|ir)$/.test(inf))return null;const v={inf};
+ for(const x of t.slice(1)){const m=x.match(/^yo:([a-záéíóúüñ]+)$/);if(/^[aeiou]>[a-záéíóúüñ]+$/.test(x))v.ch=x.split('>');else if(m)v.yo=m[1];else return null}
+ if(v.ch&&!inf.slice(0,-2).includes(v.ch[0]))return null;return v}
+GR.ext=`ayudar|a la maestra|help|the teacher
+buscar|el libro|look for|the book
+cambiar|de clase|change|classes
+ganar|el partido|win|the game
+lavar|los platos|wash|the dishes
+limpiar|la casa|clean|the house
+llamar|a un amigo|call|a friend
+llegar|temprano|arrive|early
+llevar|una mochila|carry|a backpack
+mandar|un mensaje|send|a message
+montar|en bicicleta|ride|a bike
+pagar|la cuenta|pay|the bill
+practicar|el piano|practice|the piano
+preparar|la comida|prepare|the meal
+regresar|a casa|go back|home
+tocar|la guitarra|play|the guitar
+tomar|agua|drink|water
+usar|el teléfono|use|the phone
+viajar|a España|travel|to Spain
+visitar|el museo|visit|the museum
+contestar|el teléfono|answer|the phone
+dibujar|un gato|draw|a cat
+enseñar|español|teach|Spanish
+esperar|el autobús|wait for|the bus
+invitar|a los amigos|invite|friends
+pasar|tiempo|spend|time
+pintar|un cuadro|paint|a picture
+terminar|la tarea|finish|the homework
+celebrar|el cumpleaños|celebrate|the birthday
+descansar|en casa|rest|at home
+desayunar|temprano|eat breakfast|early
+cenar|en casa|eat dinner|at home
+saludar|a la maestra|greet|the teacher
+barrer|el piso|sweep|the floor
+esconder|el regalo|hide|the gift
+romper|el vaso|break|the glass
+prometer|la verdad|promise|the truth
+asistir|a clase|attend|class
+describir|la foto|describe|the photo
+discutir|el tema|discuss|the topic
+permitir|el celular|allow|the phone
+dividir|el pastel|divide|the cake
+imprimir|la tarea|print|the homework
+insistir|en ir|insist|on going
+cubrir|la mesa|cover|the table
+contar|hasta diez|count|to ten|o>ue
+mostrar|la foto|show|the photo|o>ue
+recordar|la fecha|remember|the date|o>ue
+probar|la sopa|try|the soup|o>ue
+mover|la silla|move|the chair|o>ue
+jugar|al fútbol|play|soccer|u>ue
+soñar|con viajar|dream|about traveling|o>ue
+devolver|el libro|return|the book|o>ue
+resolver|el problema|solve|the problem|o>ue
+cerrar|la puerta|close|the door|e>ie
+comenzar|la clase|begin|the class|e>ie
+sentir|alegría|feel|joy|e>ie
+perder|las llaves|lose|the keys|e>ie
+recomendar|un libro|recommend|a book|e>ie
+sugerir|una idea|suggest|an idea|e>ie
+competir|en el partido|compete|in the game|e>i
+ofrecer|ayuda|offer|help|yo:ofrezco
+traducir|la frase|translate|the sentence|yo:traduzco`.split('\n').map(l=>{const a=l.split('|');SD[a[0]]=[a[1],a[2],a[3]];return parseV(a[0]+' '+(a[4]||''))}).filter(Boolean);
+GR.mine=ld().map(parseV).filter(Boolean);
+const ENP={yo:'I','tú':'you',él:'he',ella:'she',nosotros:'we',ustedes:'you all',ellos:'they',ellas:'they',vosotros:'you all',vosotras:'you all'};
+const NP=()=>S.vos?6:5,AP=()=>PN.filter(p=>S.vos||IDX[p]!=5);
+let PB=[],PLAST='';
+function nextP(){
+ if(!S.pshuf)return rnd(AP());
+ if(!PB.length){PB=shuf(AP());if(PB[0]===PLAST&&PB.length>1)PB.push(PB.shift())}
+ return PLAST=PB.shift();
+}
+const enB=(v,p)=>cap(`${ENP[p]} ${enF(v,IDX[p])}`);
+const BE=W('am are is are are are');
+function enF(v,i){const ws=SD[v.inf][1].split(' '),w=ws[0];let f=w;
+ if(w=='be')f=BE[i];else if(i==2&&w!='can')f={have:'has',do:'does',go:'goes'}[w]||(/(s|sh|ch|x|o)$/.test(w)?w+'es':/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':w+'s');
+ return[f,...ws.slice(1)].join(' ')}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const enS=(v,p)=>cap(`${ENP[p]} ${enF(v,IDX[p])} ${SD[v.inf][2]}`)+'.';
+const esS=(v,p,f)=>cap(`${p} ${f} ${SD[v.inf][0]}`)+'.';
+function boxH(st,t){const b=`<span class="bx">${t||'&nbsp;'}</span>`;
+ if(st=='tb')return `<span class="tb"><span class="ar">↓</span>${b}<span class="ar">↑</span></span>`;
+ return `<span class="tr"><span class="ar">→</span>${b}${st=='both'?'<span class="ar">←</span>':''}</span>`}
+const S={vs:[],act:'both',mode:'mc',tilde:false,sent:false,tr:'0',allpro:false,either:false,teach:false,rev:false,pshuf:true,vos:true,rc:'#cfe8f7',tc:'#f5d3bf',arr:'both',ok:0,n:0,streak:0,best:0,last:'',cur:null,done:false};
+const norm=s=>{s=s.toLowerCase().trim().replace(/\s+/g,' ');return S.tilde?s.normalize('NFD').replace(/[\u0300-\u036f]/g,''):s};
+function wrongForms(v,ansForm){
+ const set=new Set();
+ for(let i=0;i<NP();i++)set.add(conj(v,i));
+ if(!v.full)for(let i=0;i<NP();i++)set.add(conj({inf:v.inf},i));
+ [].concat(ansForm).forEach(x=>set.delete(x));
+ return shuf([...set]);
+}
+function mkQ(){
+ let v;do{v=rnd(S.vs)}while(S.vs.length>1&&v.inf===S.last);S.last=v.inf;
+ const type=S.act=='both'?rnd(['r','t']):S.act;
+ const sd=SD[v.inf],sn=S.sent&&!!sd,c=sd?sd[0]:'',q={type,hint:'',pro:null,form:'',show:'',fill:'',es:''};
+ if(type=='r'){
+  const p=nextP();q.form=conj(v,IDX[p]);q.pro=p;q.fill=q.show=q.form;q.hint='Conjugar en el presente';const ul='<span class="ul">&nbsp;&nbsp;&nbsp;</span>';
+  q.prompt=sn?`${cap(p)} ${ul} (${v.inf}) ${c}.`:`${p} (${v.inf}) ${ul}`;if(sn)q.es=esS(v,p,q.form);if(sd)q.en=(sn?enS:enB)(v,p);
+  q.opts=[q.form,...wrongForms(v,q.form).slice(0,3)].map((t,i)=>({t,ok:i==0}));
+ }else{
+  const p=nextP(),r=PART[p]||p,vo=!S.allpro&&!!PART[p]&&(p!='ustedes'||S.either)&&Math.random()<.5;
+  const given=conj(v,IDX[p]);q.form=conj(v,IDX[r]);q.pro=r;q.valid=[{pro:r,form:q.form}];
+  if(vo&&S.either)AP().filter(x=>conj(v,IDX[x])===given).forEach(sp=>{const r2=PART[sp]||sp,f2=conj(v,IDX[r2]);if(!q.valid.some(z=>z.pro==r2&&z.form==f2))q.valid.push({pro:r2,form:f2})});
+  const g=vo?given:`${p} ${given}`;q.prompt=`<span>${sn?cap(g+' '+c)+'.':g}</span>`+boxH(S.arr,'');
+  q.hint=`(${v.inf}) · responder como el otro jugador`;if(sn){q.es=esS(v,r,q.form);q.valid.forEach(z=>z.es=esS(v,z.pro,z.form))}if(sd){const f=sn?enS:enB;q.en=f(v,p);q.en2=f(v,r)}
+  q.show=vo?q.form:`${r} ${q.form}`;
+  const w=wrongForms(v,q.valid.map(z=>z.form));
+  if(vo)q.opts=[q.form,...w.slice(0,3)].map((t,i)=>({t,ok:i==0}));
+  else{
+   const op=rnd(AP().filter(x=>x!==r&&x!==p));
+   q.opts=[{t:`${r} ${q.form}`,ok:true},{t:`${op} ${q.form}`},{t:`${r} ${w[0]}`},{t:`${r} ${w[1]}`}];
+  }
+ }
+ q.opts=shuf(q.opts);
+ return q;
+}
+function check(s){
+ s=norm(s).replace(/[.!]$/,'');const q=S.cur;
+ return (q.valid||[{pro:q.pro,form:q.form,es:q.es}]).some(z=>{const a=norm(z.form);return s===a||s===norm(z.pro)+' '+a||(!!z.es&&s===norm(z.es).replace(/[.!]$/,''))});
+}
+function show(){
+ const q=S.cur=mkQ();S.done=false;
+ $('stage').style.background=q.type=='r'?S.rc:S.tc;
+ $('tag').textContent=q.type=='r'?'En el río':'Partido de tenis';
+ $('q').innerHTML=q.prompt;$('hint').textContent=q.hint;
+ updTr();
+ $('fb').innerHTML='';$('nx').classList.add('hide');S.rev=false;
+ if(S.teach){$('ans').innerHTML='';document.activeElement.blur();stats();return}
+ if(S.mode=='mc'){
+  $('ans').innerHTML='<div class="opts">'+q.opts.map((o,i)=>`<button data-i="${i}"><b>${i+1}</b>${o.t}</button>`).join('')+'</div>';
+  $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+ }else{
+  $('ans').innerHTML=`<input class="t" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribir aquí"><div class="sp">${['á','é','í','ó','ú','ñ'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div><div class="row"><button id="go">Comprobar</button></div>`;
+  $('ans').querySelectorAll('[data-c]').forEach(b=>b.onmousedown=e=>{e.preventDefault();const i=$('inp');i.setRangeText(b.dataset.c,i.selectionStart,i.selectionEnd,'end');i.focus()});
+  $('go').onclick=()=>answer($('inp').value);
+  $('inp').focus();
+ }
+ stats();
+}
+function stats(){$('stats').textContent=S.teach?'Modo de maestro · espacio: respuesta / siguiente':`${S.ok}/${S.n} · racha ${S.streak} · mejor ${S.best}`}
+const TRL={'0':'Traducción: no',after:'Traducción: después',always:'Traducción: siempre'};
+function updTr(){
+ $('trbtn').textContent=TRL[S.tr];const q=S.cur;if(!q)return;
+ const t=q.en?q.en+(q.en2&&(S.done||S.rev)?' ➜ '+q.en2:''):'';
+ $('tren').textContent=(S.tr=='always'||(S.tr=='after'&&S.done)||(S.teach&&S.rev))?t:'';
+}
+function reveal(ok){
+ const q=S.cur,ul=document.querySelector('#q .ul'),bx=document.querySelector('#q .bx');
+ if(ul)ul.textContent=q.fill;if(bx)bx.textContent=q.show;
+ const al=(q.valid||[]).length>1?q.valid.map(z=>z.es||`${z.pro} ${z.form}`).join(' / '):(q.es||q.show);
+ $('fb').innerHTML=ok===null?`<div class="fb ok">${al}</div>`:ok?`<div class="fb ok">¡Correcto! ${al}</div>`:`<div class="fb no">Respuesta correcta: <b>${al}</b></div>`;
+ updTr();
+}
+function answer(x){
+ if(S.done)return;
+ const q=S.cur;let ok;
+ if(S.mode=='mc'){
+  ok=q.opts[x].ok;
+  $('ans').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(q.opts[i].ok)b.classList.add('ok');else if(i===x)b.classList.add('no')});
+ }else{
+  if(!String(x).trim())return;
+  ok=check(x);$('inp').disabled=true;$('go').classList.add('hide');
+ }
+ S.done=true;S.n++;
+ if(ok){S.ok++;S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;
+ reveal(ok);
+ $('nx').classList.remove('hide');$('nx').focus();stats();
+}
+$('start').onclick=()=>{
+ S.vs=pool();if(S.vs.length<1){alert('Seleccionar al menos un verbo.');return}
+ S.act=document.querySelector('[name=act]:checked').value;S.mode=document.querySelector('[name=mode]:checked').value;S.tilde=$('tilde').checked;
+ S.sent=$('sent').checked;S.tr=$('tr').value;S.pshuf=$('pshuf').checked;S.vos=$('vos').checked;PB=[];PLAST='';
+ S.allpro=$('allpro').checked;S.either=!S.allpro&&$('either').checked;S.teach=$('teach').checked;
+ ['rc','tc','arr'].forEach(k=>S[k]=document.querySelector(`[name=${k}]:checked`).value);
+ S.ok=S.n=S.streak=S.best=0;
+ $('setup').classList.add('hide');$('game').classList.remove('hide');show();
+};
+$('nx').onclick=show;
+const sw=(nm,a)=>a.map((c,i)=>`<label><input type="radio" name="${nm}" value="${c[1]}"${i?'':' checked'}><i style="background:${c[1]}"></i>${c[0]}</label>`).join('');
+$('swr').innerHTML=sw('rc',[['Azul','#cfe8f7'],['Menta','#d3f0de'],['Arena','#f1e6c8'],['Blanco','#ffffff']]);
+$('swt').innerHTML=sw('tc',[['Arcilla','#f5d3bf'],['Lima','#e3f1bd'],['Amarillo','#faeeae'],['Lila','#e4d8f4']]);
+$('arrs').innerHTML=[['both','A ambos lados'],['before','Solo antes'],['tb','Arriba y abajo']].map((a,i)=>`<label class="o"><input type="radio" name="arr" value="${a[0]}"${i?'':' checked'}> ${a[1]}<div class="pv"><span>tú hablas</span>${boxH(a[0],'')}</div></label>`).join('');
+$('sent').onchange=()=>{$('tr').value=$('sent').checked?'after':'0'};
+$('trbtn').onclick=()=>{S.tr={'0':'after',after:'always',always:'0'}[S.tr];updTr();$('trbtn').blur();const i=$('inp');if(i&&!S.done)i.focus()};
+$('allpro').onchange=()=>{$('either').disabled=$('allpro').checked};
+const GN={ar:'-AR',er:'-ER',ir:'-IR',stem:'Cambio de raíz',yo:'Irregulares en "yo"',irr:'Muy irregulares',ext:'Más verbos comunes',mine:'Mis verbos'};
+const drawV=()=>$('vbs').innerHTML=Object.keys(GR).map(g=>`<div class="vg"><b>${GN[g]}</b><div>${GR[g].map(v=>`<label><input type="checkbox" class="vb" data-g="${g}" value="${v.inf}"> ${v.inf}</label>`).join('')}</div></div>`).join('');
+drawV();
+const vbOf=g=>[...document.querySelectorAll(`.vb[data-g=${g}]`)];
+const sync=g=>{const b=vbOf(g),gc=document.querySelector(`.g[value=${g}]`),n=b.filter(x=>x.checked).length;gc.checked=b.length>0&&n==b.length;gc.indeterminate=n>0&&n<b.length};
+document.querySelectorAll('.g').forEach(gc=>{vbOf(gc.value).forEach(x=>x.checked=gc.checked);gc.onchange=()=>{vbOf(gc.value).forEach(x=>x.checked=gc.checked);sync(gc.value)}});
+$('vbs').onchange=e=>{if(e.target.classList.contains('vb'))sync(e.target.dataset.g)};
+const setAll=v=>{document.querySelectorAll('.vb').forEach(x=>x.checked=v);Object.keys(GR).forEach(sync)};
+$('vall').onclick=()=>setAll(true);$('vnone').onclick=()=>setAll(false);
+const drawMine=()=>{$('cvlist').innerHTML=ld().map((l,i)=>`<span class="vg" style="display:inline-block;margin:4px 8px 0 0"><label>${l.replace(/[<>&"]/g,'')} <a href="#" data-i="${i}" style="color:var(--acc);text-decoration:none">✕</a></label></span>`).join('')};
+const refreshMine=()=>{
+ const keep={};document.querySelectorAll('.vb').forEach(x=>keep[x.dataset.g+':'+x.value]=x.checked);
+ GR.mine=ld().map(parseV).filter(Boolean);drawV();
+ document.querySelectorAll('.vb').forEach(x=>{const k=x.dataset.g+':'+x.value;x.checked=k in keep?keep[k]:true});
+ Object.keys(GR).forEach(sync);drawMine()};
+$('cvlist').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const L=ld().slice();L.splice(+a.dataset.i,1);sv(L);refreshMine()};
+$('cvadd').onclick=()=>{
+ const L=ld().slice(),have=new Set([...L.map(l=>l.split(/\s+/)[0]),...Object.values(GR).flat().map(v=>v.inf)]),bad=[];let n=0,dup=0;
+ $('cv').value.split(/[\n,;]+/).map(s=>s.trim().toLowerCase()).filter(Boolean).forEach(l=>{
+  const v=parseV(l);if(!v)bad.push(l);else if(have.has(v.inf))dup++;else{L.push(l);have.add(v.inf);n++}});
+ sv(L);$('cv').value=bad.join('\n');
+ $('cvmsg').textContent=`Agregados: ${n}.`+(dup?` Ya existían: ${dup}.`:'')+(bad.length?` No válidos (revisar): ${bad.join(', ')}.`:'');
+ refreshMine()};
+let arm=0;$('cvclr').onclick=()=>{if(!ld().length)return;if(!arm){arm=1;$('cvclr').textContent='¿Seguro? Clic otra vez';setTimeout(()=>{arm=0;$('cvclr').textContent='Borrar mis verbos'},3000);return}sv([]);arm=0;$('cvclr').textContent='Borrar mis verbos';refreshMine()};
+refreshMine();
+$('quit').onclick=()=>{$('game').classList.add('hide');$('setup').classList.remove('hide')};
+document.addEventListener('keydown',e=>{
+ if($('game').classList.contains('hide'))return;
+ if(S.teach){if(e.code==='Space'){e.preventDefault();if(!e.repeat)S.rev?show():(S.rev=true,reveal(null))}return}
+ if(e.key==='Enter'){if(S.done){e.preventDefault();show()}else if(S.mode=='fill'){e.preventDefault();answer($('inp').value)}}
+ else if(S.mode=='mc'&&!S.done&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+});
+</script>
+</body>
+</html>
